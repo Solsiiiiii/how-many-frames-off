@@ -1,3 +1,4 @@
+# Trigger a fresh build after Actions was enabled.
 name: Build Geode Mod
 
 on:
