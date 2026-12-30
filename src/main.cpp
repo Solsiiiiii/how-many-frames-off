@@ -54,6 +54,230 @@ constexpr double kOwnInputTicks = 60;  // an input this recent (250 ms) can be t
 constexpr double kOwnInputSlack = 0.5; // ...and is blamed over an invented click if it's as close, give or take this
 constexpr int kRefineSteps = 10;      // bisection steps, 1/1024 tick precision
 
+// These two helpers have no exported iOS game symbols in the 2.2091 bindings.
+// The iOS checkpoint copy mirrors the fields used by PlayerObject::saveToCheckpoint,
+// while the trigger cleanup mirrors GJGameState::processStateTriggers.
+void savePlayerCheckpoint(PlayerObject* player, PlayerCheckpoint* checkpoint) {
+#if defined(GEODE_IS_IOS)
+    checkpoint->m_position = player->getPosition();
+#define CHECKPOINT_COPY_FIELDS(X) \
+    X(m_isUpsideDown) \\
+    X(m_isSideways) \\
+    X(m_isShip) \\
+    X(m_isBall) \\
+    X(m_isBird) \\
+    X(m_isSwing) \\
+    X(m_isDart) \\
+    X(m_isRobot) \\
+    X(m_isSpider) \\
+    X(m_isOnGround) \\
+    X(m_ghostType) \\
+    X(m_playerSpeed) \\
+    X(m_isHidden) \\
+    X(m_isGoingLeft) \\
+    X(m_maybeReverseSpeed) \\
+    X(m_jumpBuffered) \\
+    X(m_isDashing) \\
+    X(m_dashX) \\
+    X(m_dashY) \\
+    X(m_dashAngle) \\
+    X(m_dashStartTime) \\
+    X(m_dashRing) \\
+    X(m_lastFlipTime) \\
+    X(m_gravityMod) \\
+    X(m_objectSnappedTo) \\
+    X(m_snapDistance) \\
+    X(m_accelerationOrSpeed) \\
+    X(m_decreaseBoostSlide) \\
+    X(m_followRelated) \\
+    X(m_playerFollowFloats) \\
+    X(m_followSampleTimer) \\
+    X(m_isOnSlope) \\
+    X(m_wasOnSlope) \\
+    X(m_slopeVelocity) \\
+    X(m_wasTeleported) \\
+    X(m_fixGravityBug) \\
+    X(m_reverseSync) \\
+    X(m_yVelocityBeforeSlope) \\
+    X(m_slopeStartTime) \\
+    X(m_justPlacedStreak) \\
+    X(m_wasCollidingTopOrBottom) \\
+    X(m_lastCollisionBottom) \\
+    X(m_lastCollisionTop) \\
+    X(m_lastCollisionLeft) \\
+    X(m_lastCollisionRight) \\
+    X(m_prevCollisionBottom) \\
+    X(m_prevCollisionTop) \\
+    X(m_currentSlope2) \\
+    X(m_preLastGroundObject) \\
+    X(m_slopeAngle) \\
+    X(m_slopeSlidingMaybeRotated) \\
+    X(m_quickCheckpointMode) \\
+    X(m_collidedObject) \\
+    X(m_lastGroundObject) \\
+    X(m_collidingWithLeft) \\
+    X(m_collidingWithRight) \\
+    X(m_scaleXRelated2) \\
+    X(m_groundYVelocity) \\
+    X(m_yVelocityRelated) \\
+    X(m_scaleXRelated3) \\
+    X(m_collidingBetweenSteps) \\
+    X(m_scaleXRelated4) \\
+    X(m_scaleXRelated5) \\
+    X(m_isCollidingWithSlope) \\
+    X(m_isBallRotating) \\
+    X(m_noPotentialSlope) \\
+    X(m_currentPotentialSlope) \\
+    X(m_currentSlope) \\
+    X(m_slopeCenterOffset) \\
+    X(m_collidingWithSlopeId) \\
+    X(m_slopeIsDownhill) \\
+    X(m_slopeAngleRadians) \\
+    X(m_rotationSpeed) \\
+    X(m_rotateSpeed) \\
+    X(m_isRotating) \\
+    X(m_ballSpinning) \\
+    X(m_speedMultiplier) \\
+    X(m_yStart) \\
+    X(m_gravity) \\
+    X(m_trailingParticleLife) \\
+    X(m_gameModeChangedTime) \\
+    X(m_ringJumpedSincePress) \\
+    X(m_hasStartedFalling) \\
+    X(m_shouldTryPlacingCheckpoint) \\
+    X(m_playEffects) \\
+    X(m_landedSinceFlip) \\
+    X(m_lastSpiderFlipTime) \\
+    X(m_unkBool5) \\
+    X(m_usedRingThisStep) \\
+    X(m_usedRings) \\
+    X(m_specialGroundHit) \\
+    X(m_landParticlesAngle) \\
+    X(m_landParticlesGravityY) \\
+    X(m_slopeRotation) \\
+    X(m_currentSlopeYVelocity) \\
+    X(m_lastSlopeSnapY) \\
+    X(m_lastSlopeSnapOffset) \\
+    X(m_lastSlopeSnapAtFarEdge) \\
+    X(m_lastSlopeSnapAtNearEdge) \\
+    X(m_isAccelerating) \\
+    X(m_isCurrentSlopeTop) \\
+    X(m_collidedTopMinY) \\
+    X(m_collidedBottomMaxY) \\
+    X(m_collidedLeftMaxX) \\
+    X(m_collidedRightMinX) \\
+    X(m_wasJumpBuffered) \\
+    X(m_wasRobotJump) \\
+    X(m_stateJumpBuffered) \\
+    X(m_statePreJump) \\
+    X(m_touchedRing) \\
+    X(m_touchedCustomRing) \\
+    X(m_touchedGravityPortal) \\
+    X(m_brokeBlockSincePress) \\
+    X(m_touchedPad) \\
+    X(m_yVelocity) \\
+    X(m_fallSpeed) \\
+    X(m_slopeResnapped) \\
+    X(m_reverseCooldown) \\
+    X(m_reverseSyncStep) \\
+    X(m_ballRollSpeed) \\
+    X(m_lastPlayerPos) \\
+    X(m_lastPortalPos) \\
+    X(m_lastRotation) \\
+    X(m_touchingGround) \\
+    X(m_lastLandTime) \\
+    X(m_decelerationRamp) \\
+    X(m_isRising) \\
+    X(m_lastGroundXDeltaTime) \\
+    X(m_isLocked) \\
+    X(m_controlsDisabled) \\
+    X(m_lastGroundedPos) \\
+    X(m_touchedRings) \\
+    X(m_lastActivatedPortal) \\
+    X(m_totalTime) \\
+    X(m_diagonalYStep) \\
+    X(m_defaultMiniIcon) \\
+    X(m_swapColors) \\
+    X(m_switchDashFireColor) \\
+    X(m_stateOnGround) \\
+    X(m_unusedFloatA80) \\
+    X(m_stateBoostY) \\
+    X(m_stateBoostX) \\
+    X(m_stateNoWallPush) \\
+    X(m_stateScale) \\
+    X(m_platformerXVelocity) \\
+    X(m_holdingRight) \\
+    X(m_holdingLeft) \\
+    X(m_leftPressedFirst) \\
+    X(m_platformXMove) \\
+    X(m_hasPlatformMomentum) \\
+    X(m_platformMomentum) \\
+    X(m_forcedSlopeSlide) \\
+    X(m_isSliding) \\
+    X(m_slopeSpeedBonus) \\
+    X(m_isOnIce) \\
+    X(m_platformRideTime) \\
+    X(m_wasTouchingGround) \\
+    X(m_slopeJumpCount) \\
+    X(m_slopeJumpResetTime) \\
+    X(m_changedDirectionsTime) \\
+    X(m_slopeEndTime) \\
+    X(m_isMoving) \\
+    X(m_forcedSlideLeft) \\
+    X(m_forcedSlideRight) \\
+    X(m_lastSlideLeft) \\
+    X(m_slideSlopeAngle) \\
+    X(m_unkUnused2) \\
+    X(m_stateNoAutoJump) \\
+    X(m_stateDartSlide) \\
+    X(m_stateHitHead) \\
+    X(m_stateFlipGravity) \\
+    X(m_stateForce) \\
+    X(m_stateForceVector) \\
+    X(m_affectedByForces) \\
+    X(m_touchedForceIds) \\
+    X(m_fallStartY)
+#define COPY_CHECKPOINT_FIELD(field) checkpoint->field = player->field;
+    CHECKPOINT_COPY_FIELDS(COPY_CHECKPOINT_FIELD)
+#undef COPY_CHECKPOINT_FIELD
+#undef CHECKPOINT_COPY_FIELDS
+
+    checkpoint->m_lastPosition = player->m_lastPosition;
+    checkpoint->m_yVelocityUnrounded = player->m_yVelocity;
+    checkpoint->m_isMini = player->m_vehicleSize < 1.f;
+    checkpoint->m_platformerCheckpoint = player->m_isPlatformer;
+    checkpoint->m_rotation = player->getRotation();
+
+    if (checkpoint->m_touchingRings) {
+        checkpoint->m_touchingRings->removeAllObjects();
+        if (player->m_touchingRings) {
+            for (auto ring : CCArrayExt<GameObject*>(player->m_touchingRings)) {
+                checkpoint->m_touchingRings->addObject(ring);
+            }
+        }
+    }
+#else
+    player->saveToCheckpoint(checkpoint);
+#endif
+}
+
+void processStateTriggersCompat(GJGameState& state) {
+#if defined(GEODE_IS_IOS)
+    auto& active = state.m_activatedObjectIDs;
+    int commandIndex = static_cast<int>(state.m_commandIndex);
+    for (auto it = active.begin(); it != active.end();) {
+        if (it->second < commandIndex) {
+            it = active.erase(it);
+        } else {
+            ++it;
+        }
+    }
+#else
+    state.processStateTriggers();
+#endif
+}
+
+
 enum class OpType { Update, Collide, PostCollision, Rotate };
 
 struct Op {
@@ -401,7 +625,7 @@ struct PlayerSnap {
     static PlayerSnap take(PlayerObject* p) {
         PlayerSnap s;
         s.snap = PlayerCheckpoint::create();
-        p->saveToCheckpoint(s.snap);
+        savePlayerCheckpoint(p, s.snap);
         s.phys = PhysState::read(p);
         s.orbs = OrbState::read(p);
         s.fields.read(p);
@@ -1073,7 +1297,7 @@ std::optional<int> simulate(GJBaseGameLayer* layer, int start, int end, std::vec
         if (g_simDied) return i;
         // Then forget the reusable orbs nobody is inside any more.
         auto like = tickAt(i < g.deathTick ? i : g.deathTick - 2 + (i - g.deathTick) % 2);
-        if (!like || like->stepEnd) layer->m_gameState.processStateTriggers();
+        if (!like || like->stepEnd) processStateTriggersCompat(layer->m_gameState);
     }
     return std::nullopt;
 }
