@@ -25,9 +25,9 @@ using namespace geode::prelude;
 
 namespace {
 
-constexpr auto kLatestRelease = "https://api.github.com/repos/Grief618/how-many-frames-off/releases/latest";
+constexpr auto kLatestRelease = "https://api.github.com/repos/Solsiiiiii/how-many-frames-off/releases/latest";
 // Files are only ever downloaded from here.
-constexpr std::string_view kDownloads = "https://github.com/Grief618/how-many-frames-off/releases/download/";
+constexpr std::string_view kDownloads = "https://github.com/Solsiiiiii/how-many-frames-off/releases/download/";
 constexpr auto kUserAgent = "how-many-frames-off-updater";
 constexpr auto kCheckEvery = std::chrono::minutes(30);
 
